@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let's Go - متجر الإكسسوارات وقطع الغيار</title>
+    <meta name="description" content="متجر Let's Go لأفضل الإكسسوارات وقطع الغيار للهواتف والسماعات">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { 
+            margin: 0; padding: 0; box-sizing: border-box; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+        :root { 
+            --primary: #2c3e50; --secondary: #3498db; --accent: #e74c3c; 
+            --light: #ecf0f1; --dark: #2c3e50; --text: #333; 
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+        }
+        body { 
+            background-color: #f9f9f9; color: var(--text); line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container { 
+            width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; 
+        }
+        
+        /* Header */
+        header { 
+            background: linear-gradient(135deg, var(--primary), var(--dark)); 
+            color: white; padding: 15px 0; box-shadow: var(--shadow); 
+            position: sticky; top: 0; z-index: 1000; 
+        }
+        .header-content { 
+            display: flex; justify-content: space-between; align-items: center; 
+        }
+        .logo { 
+            display: flex; align-items: center; cursor: pointer; 
+        }
+        .logo h1 { 
+            font-size: 1.8rem; margin-right: 10px; font-weight: bold; color: #fff; 
+        }
+        .logo .brand { 
+            color: var(--secondary); font-weight: 800; 
+        }
+        .logo i { 
+            font-size: 2rem; color: var(--secondary); margin-left: 10px; 
+        }
+        nav ul { 
+            display: flex; list-style: none; 
+        }
+        nav ul li { 
+            margin-left: 20px; 
+        }
+        nav ul li a { 
+            color: white; text-decoration: none; font-weight: 500; 
+            transition: color 0.3s; padding: 5px 10px; border-radius: 4px; 
+            cursor: pointer; 
+        }
+        nav ul li a:hover, nav ul li a.active { 
+            color: var(--secondary); background: rgba(255, 255, 255, 0.1); 
+        }
+        
+        .header-actions { 
+            display: flex; align-items: center; 
+        }
+        .search-box { 
+            display: flex; margin-left: 20px; 
+        }
+        .search-box input { 
+            padding: 8px 12px; border: none; border-radius: 4px 0 0 4px; 
+            outline: none; width: 200px; 
+        }
+        .search-box button { 
+            background: var(--secondary); color: white; border: none; 
+            padding: 8px 12px; border-radius: 0 4px 4px 0; cursor: pointer; 
+            transition: background 0.3s; 
+        }
+        .search-box button:hover { 
+            background: #2980b9; 
+        }
+        .cart-icon { 
+            position: relative; margin-left: 20px; font-size: 1.5rem; 
+            cursor: pointer; transition: transform 0.3s; 
+        }
+        .cart-icon:hover { 
+            transform: scale(1.1); 
+        }
+        .cart-count { 
+            position: absolute; top: -8px; right: -8px; 
+            background: var(--accent); color: white; border-radius: 50%; 
+            width: 20px; height: 20px; display: flex; justify-content: center; 
+            align-items: center; font-size: 0.8rem; font-weight: bold; 
+        }
+        
+        /* Hero Section */
+        .hero { 
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                       url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); 
+            background-size: cover; background-position: center; 
+            color: white; padding: 100px 0; text-align: center; 
+        }
+        .hero h2 { 
+            font-size: 2.5rem; margin-bottom: 20px; font-weight: 700; 
+        }
+        .hero h2 .brand { 
+            color: var(--secondary); 
+        }
+        .hero p { 
+            font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px; 
+            line-height: 1.8; 
+        }
+        .btn { 
+            display: inline-block; background: var(--secondary); color: white; 
+            padding: 12px 30px; border-radius: 30px; text-decoration: none; 
+            font-weight: 600; transition: all 0.3s; border: none; 
+            cursor: pointer; font-size: 1.1rem; 
+        }
+        .btn:hover { 
+            background: #2980b9; transform: translateY(-3px); 
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); 
+        }
+        
+        /* Sections */
+        .section-title { 
+            text-align: center; margin: 50px 0 30px; position: relative; 
+        }
+        .section-title h2 { 
+            font-size: 2rem; color: var(--primary); display: inline-block; 
+            padding-bottom: 10px; font-weight: 700; 
+        }
+        .section-title h2:after { 
+            content: ''; position: absolute; width: 80px; height: 3px; 
+            background: var(--secondary); bottom: 0; left: 50%; 
+            transform: translateX(-50%); 
+        }
+        
+        /* Categories */
+        .categories { 
+            display: flex; justify-content: center; flex-wrap: wrap; 
+            gap: 15px; margin-bottom: 40px; 
+        }
+        .category-btn { 
+            background: white; border: 2px solid var(--light); 
+            padding: 10px 20px; border-radius: 30px; cursor: pointer; 
+            transition: all 0.3s; font-weight: 500; font-size: 0.9rem; 
+        }
+        .category-btn.active, .category-btn:hover { 
+            background: var(--secondary); color: white; 
+            border-color: var(--secondary); transform: translateY(-2px); 
+        }
+        
+        /* Products */
+        .products-grid { 
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+            gap: 30px; margin-bottom: 50px; 
+        }
+        .product-card { 
+            background: white; border-radius: 10px; overflow: hidden; 
+            box-shadow: var(--shadow); transition: transform 0.3s; 
+            border: 1px solid #eee; 
+        }
+        .product-card:hover { 
+            transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15); 
+        }
+        .product-img { 
+            height: 200px; overflow: hidden; background: #f8f9fa; 
+            position: relative;
+        }
+        .product-img img { 
+            width: 100%; height: 100%; object-fit: cover; 
+            transition: transform 0.5s; 
+        }
+        .product-card:hover .product-img img { 
+            transform: scale(1.1); 
+        }
+        .product-discount {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .product-info { 
+            padding: 20px; 
+        }
+        .product-info h3 { 
+            font-size: 1.2rem; margin-bottom: 10px; color: var(--primary); 
+            font-weight: 600; 
+        }
+        .product-price { 
+            color: var(--accent); font-weight: 700; font-size: 1.2rem; 
+            margin-bottom: 15px; 
+        }
+        .product-actions { 
+            display: flex; justify-content: space-between; gap: 10px; 
+        }
+        .add-to-cart { 
+            background: var(--secondary); color: white; border: none; 
+            padding: 8px 15px; border-radius: 4px; cursor: pointer; 
+            transition: all 0.3s; font-weight: 500; flex: 1; 
+        }
+        .add-to-cart:hover { 
+            background: #2980b9; transform: translateY(-2px); 
+        }
+        .view-details { 
+            background: transparent; color: var(--primary); 
+            border: 1px solid var(--primary); padding: 8px 15px; 
+            border-radius: 4px; cursor: pointer; transition: all 0.3s; 
+            font-weight: 500; flex: 1; 
+        }
+        .view-details:hover { 
+            background: var(--primary); color: white; transform: translateY(-2px); 
+        }
+        
+        /* Other Sections */
+        .offers { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: white; padding: 60px 0; text-align: center; margin: 50px 0; 
+        }
+        .payment-methods { 
+            background: var(--light); padding: 40px 0; text-align: center; 
+        }
+        .shipping-info { 
+            background: white; padding: 40px 0; text-align: center; 
+        }
+        .features { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 30px; margin-top: 30px; 
+        }
+        .feature { 
+            padding: 20px; border-radius: 10px; background: #f8f9fa; 
+            transition: transform 0.3s; 
+        }
+        .feature:hover { 
+            transform: translateY(-5px); background: white; box-shadow: var(--shadow); 
+        }
+        .feature i { 
+            font-size: 2.5rem; color: var(--secondary); margin-bottom: 15px; 
+        }
+        
+        /* Footer */
+        footer { 
+            background: var(--dark); color: white; padding: 60px 0 20px; 
+            margin-top: 50px;
+        }
+        .footer-content { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 30px; margin-bottom: 40px; 
+        }
+        .footer-column h3 { 
+            font-size: 1.3rem; margin-bottom: 20px; position: relative; 
+            padding-bottom: 10px; font-weight: 600; 
+        }
+        .footer-column h3:after { 
+            content: ''; position: absolute; width: 40px; height: 2px; 
+            background: var(--secondary); bottom: 0; right: 0; 
+        }
+        .footer-column ul { 
+            list-style: none; 
+        }
+        .footer-column ul li { 
+            margin-bottom: 10px; 
+        }
+        .footer-column ul li a { 
+            color: #ddd; text-decoration: none; transition: color 0.3s; 
+            cursor: pointer;
+        }
+        .footer-column ul li a:hover { 
+            color: var(--secondary); 
+        }
+        .social-links { 
+            display: flex; gap: 15px; margin-top: 20px; 
+        }
+        .social-links a { 
+            display: flex; justify-content: center; align-items: center; 
+            width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); 
+            border-radius: 50%; color: white; transition: all 0.3s; 
+            cursor: pointer;
+        }
+        .social-links a:hover { 
+            background: var(--secondary); transform: translateY(-5px); 
+        }
+        .copyright { 
+            text-align: center; padding-top: 20px; 
+            border-top: 1px solid rgba(255, 255, 255, 0.1); 
+            font-size: 0.9rem; color: #aaa; 
+        }
+        
+        /* Pages */
+        .page { 
+            display: none; 
+        }
+        .page.active { 
+            display: block; 
+        }
+        
+        /* Cart */
+        .cart-items { 
+            background: white; border-radius: 10px; padding: 20px; 
+            margin-bottom: 30px; 
+        }
+        .cart-item { 
+            display: flex; align-items: center; padding: 15px 0; 
+            border-bottom: 1px solid #eee; 
+        }
+        .cart-item-img { 
+            width: 80px; height: 80px; border-radius: 8px; overflow: hidden; 
+            margin-left: 15px; 
+        }
+        .cart-item-img img { 
+            width: 100%; height: 100%; object-fit: cover; 
+        }
+        .cart-item-details { 
+            flex: 1; 
+        }
+        .cart-item-price { 
+            font-weight: bold; color: var(--accent); 
+        }
+        .cart-summary { 
+            background: white; border-radius: 10px; padding: 20px; 
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            z-index: 10000;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateX(-50%) translateY(-100px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 15px; }
+            .logo { margin-bottom: 10px; }
+            nav ul { margin-bottom: 15px; flex-wrap: wrap; justify-content: center; }
+            nav ul li { margin: 5px 10px; }
+            .header-actions { flex-direction: column; gap: 10px; width: 100%; }
+            .search-box { margin-left: 0; width: 100%; }
+            .search-box input { width: 100%; }
+            .hero { padding: 70px 0; }
+            .hero h2 { font-size: 1.8rem; }
+            .hero p { font-size: 1rem; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" onclick="showPage('home')">
+                    <i class="fas fa-bolt"></i>
+                    <h1><span class="brand">Let's Go</span> Store</h1>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a class="active" onclick="showPage('home')">الرئيسية</a></li>
+                        <li><a onclick="showPage('products')">المنتجات</a></li>
+                        <li><a onclick="showPage('categories')">الفئات</a></li>
+                        <li><a onclick="showPage('offers')">العروض</a></li>
+                        <li><a onclick="showPage('about')">من نحن</a></li>
+                        <li><a onclick="showPage('contact')">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="ابحث عن منتج..." id="searchInput">
+                        <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <div class="cart-icon" onclick="showPage('cart')">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- الصفحة الرئيسية -->
+    <section id="home" class="page active">
+        <section class="hero">
+            <div class="container">
+                <h2>مرحباً بكم في <span class="brand">Let's Go</span></h2>
+                <p>اكتشف أحدث الإكسسوارات وقطع الغيار للهواتف والسماعات بأسعار تنافسية وجودة مضمونة</p>
+                <button class="btn" onclick="showPage('products')">تسوق الآن <i class="fas fa-arrow-left"></i></button>
+            </div>
+        </section>
+
+        <section class="products">
+            <div class="container">
+                <div class="section-title">
+                    <h2>منتجاتنا المميزة</h2>
+                </div>
+                
+                <div class="categories">
+                    <button class="category-btn active" onclick="filterProducts('all')">جميع المنتجات</button>
+                    <button class="category-btn" onclick="filterProducts('accessories')">الإكسسوارات</button>
+                    <button class="category-btn" onclick="filterProducts('parts')">قطع الغيار</button>
+                    <button class="category-btn" onclick="filterProducts('phones')">الهواتف</button>
+                    <button class="category-btn" onclick="filterProducts('headphones')">سماعات</button>
+                    <button class="category-btn" onclick="filterProducts('cases')">الجرابات</button>
+                </div>
+                
+                <div class="products-grid" id="productsGrid">
+                    <!-- المنتجات سيتم إضافتها ديناميكياً -->
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- صفحة جميع المنتجات -->
+    <section id="products" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>جميع المنتجات</h2>
+            </div>
+            
+            <div class="categories">
+                <button class="category-btn active" onclick="filterProducts('all')">الكل</button>
+                <button class="category-btn" onclick="filterProducts('accessories')">الإكسسوارات</button>
+                <button class="category-btn" onclick="filterProducts('parts')">قطع الغيار</button>
+                <button class="category-btn" onclick="filterProducts('phones')">الهواتف</button>
+                <button class="category-btn" onclick="filterProducts('headphones')">سماعات</button>
+                <button class="category-btn" onclick="filterProducts('cases')">الجرابات</button>
+            </div>
+            
+            <div class="products-grid" id="productsPageGrid">
+                <!-- المنتجات سيتم إضافتها ديناميكياً -->
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة الفئات -->
+    <section id="categories" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>فئات المنتجات</h2>
+            </div>
+            
+            <div class="features">
+                <div class="feature" onclick="filterProducts('accessories'); showPage('products');" style="cursor: pointer;">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>الإكسسوارات</h3>
+                    <p>شواحن، كابلات، أدوات</p>
+                </div>
+                <div class="feature" onclick="filterProducts('parts'); showPage('products');" style="cursor: pointer;">
+                    <i class="fas fa-tools"></i>
+                    <h3>قطع الغيار</h3>
+                    <p>شاشات، بطاريات، كاميرات</p>
+                </div>
+                <div class="feature" onclick="filterProducts('phones'); showPage('products');" style="cursor: pointer;">
+                    <i class="fas fa-phone"></i>
+                    <h3>الهواتف</h3>
+                    <p>هواتف ذكية جديدة ومستعملة</p>
+                </div>
+                <div class="feature" onclick="filterProducts('headphones'); showPage('products');" style="cursor: pointer;">
+                    <i class="fas fa-headphones"></i>
+                    <h3>سماعات</h3>
+                    <p>سماعات لاسلكية وسلكية</p>
+                </div>
+                <div class="feature" onclick="filterProducts('cases'); showPage('products');" style="cursor: pointer;">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>الجرابات</h3>
+                    <p>جرابات حماية بكافة الأنواع</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة العروض -->
+    <section id="offers" class="page">
+        <section class="offers">
+            <div class="container">
+                <h2>عروض خاصة من Let's Go</h2>
+                <p>خصم يصل إلى 30% على جميع المنتجات. استفد من عروضنا الحصرية</p>
+                <button class="btn" onclick="filterProducts('offers')">استفد من العرض</button>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="section-title">
+                <h2>المنتجات المخفضة</h2>
+            </div>
+            
+            <div class="products-grid" id="offersGrid">
+                <!-- المنتجات المخفضة سيتم إضافتها ديناميكياً -->
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة من نحن -->
+    <section id="about" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>من نحن</h2>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-rocket"></i>
+                    <h3>رؤيتنا</h3>
+                    <p>أن نكون المتجر الرائد في بيع الإكسسوارات وقطع الغيار الإلكترونية</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>رسالتنا</h3>
+                    <p>توفير منتجات عالية الجودة بأسعار مناسبة مع خدمة عملاء متميزة</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-star"></i>
+                    <h3>قيمنا</h3>
+                    <p>الجودة، المصداقية، الابتكار، ورضا العملاء</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة اتصل بنا -->
+    <section id="contact" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>اتصل بنا</h2>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-phone"></i>
+                    <h3>الهاتف</h3>
+                    <p>+966 123 456 789</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-envelope"></i>
+                    <h3>البريد الإلكتروني</h3>
+                    <p>info@letsgo-store.com</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>العنوان</h3>
+                    <p>الرياض، المملكة العربية السعودية</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-clock"></i>
+                    <h3>أوقات العمل</h3>
+                    <p>24/7 طوال الأسبوع</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة السلة -->
+    <section id="cart" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>سلة التسوق</h2>
+            </div>
+            
+            <div class="cart-items" id="cartItems">
+                <p id="emptyCart">سلة التسوق فارغة</p>
+            </div>
+            
+            <div class="cart-summary">
+                <h3>ملخص الطلب</h3>
+                <p>عدد المنتجات: <span id="cartTotalCount">0</span></p>
+                <p>المجموع: <span id="cartTotalPrice">$0.00</span></p>
+                <button class="btn" style="width: 100%; margin-top: 20px;" onclick="checkout()">إتمام الشراء</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- خدمات الدفع والتوصيل -->
+    <section class="payment-methods">
+        <div class="container">
+            <h2>طرق الدفع المتاحة</h2>
+            <div class="payment-icons">
+                <i class="fab fa-cc-visa" title="Visa"></i>
+                <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+                <i class="fab fa-cc-paypal" title="PayPal"></i>
+                <i class="fab fa-cc-apple-pay" title="Apple Pay"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="shipping-info">
+        <div class="container">
+            <h2>خدمات Let's Go</h2>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>توصيل سريع</h3>
+                    <p>توصيل خلال 24-48 ساعة لجميع أنحاء المملكة</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-undo-alt"></i>
+                    <h3>إرجاع مجاني</h3>
+                    <p>إرجاع المنتجات خلال 14 يوم بدون أي رسوم</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <h3>دعم فني</h3>
+                    <p>دعم فني متخصص على مدار الساعة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Let's Go Store</h3>
+                    <p>متجرك المفضل للإكسسوارات وقطع الغيار للهواتف والسماعات</p>
+                    <div class="social-links">
+                        <a onclick="showNotification('تابعنا على فيسبوك')"><i class="fab fa-facebook-f"></i></a>
+                        <a onclick="showNotification('تابعنا على انستجرام')"><i class="fab fa-instagram"></i></a>
+                        <a onclick="showNotification('تابعنا على تويتر')"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a onclick="showPage('home')">الرئيسية</a></li>
+                        <li><a onclick="showPage('products')">المنتجات</a></li>
+                        <li><a onclick="showPage('offers')">العروض</a></li>
+                        <li><a onclick="showPage('contact')">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>الفئات</h3>
+                    <ul>
+                        <li><a onclick="filterProducts('accessories'); showPage('products');">الإكسسوارات</a></li>
+                        <li><a onclick="filterProducts('parts'); showPage('products');">قطع الغيار</a></li>
+                        <li><a onclick="filterProducts('phones'); showPage('products');">الهواتف</a></li>
+                        <li><a onclick="filterProducts('headphones'); showPage('products');">سماعات</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 <strong>Let's Go Store</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // قاعدة بيانات المنتجات
+        const products = {
+            all: [
+                { id: 1, name: "سماعات ايربودز لاسلكية", price: 89.99, category: "headphones", image: "https://images.unsplash.com/photo-1605236453806-6ff36851218e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", discount: 10 },
+                { id: 2, name: "جراب هاتف فاخر", price: 24.99, category: "cases", image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 3, name: "شاحن لاسلكي سريع", price: 34.99, category: "accessories", image: "https://images.unsplash.com/photo-1609091839315-e4c65642be76?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", discount: 15 },
+                { id: 4, name: "شاشة هاتف بديلة", price: 59.99, category: "parts", image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 5, name: "كابل شحن سريع", price: 19.99, category: "accessories", image: "https://images.unsplash.com/photo-1590658165737-15a047b8b5e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 6, name: "هاتف سامسونج جديد", price: 299.99, category: "phones", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", discount: 20 },
+                { id: 7, name: "سماعات رأس gaming", price: 79.99, category: "headphones", image: "https://images.unsplash.com/photo-1585298723682-7115561c51b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 8, name: "جراب سيليكون", price: 14.99, category: "cases", image: "https://images.unsplash.com/photo-1601593346740-925612772716?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", discount: 25 },
+                { id: 9, name: "بطارية خارجية", price: 29.99, category: "accessories", image: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" },
+                { id: 10, name: "كاميرا أمامية", price: 39.99, category: "parts", image: "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" }
+            ],
+            offers: [1, 3, 6, 8] // منتجات فيها عروض
+        };
+
+        let cart = [];
+        let currentCategory = 'all';
+
+        // عرض الصفحة
+        function showPage(pageId) {
+            // إخفاء جميع الصفحات
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // تحديث القائمة النشطة
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // إظهار الصفحة المطلوبة
+            document.getElementById(pageId).classList.add('active');
+            
+            // إضافة active للرابط المناسب
+            const activeLink = document.querySelector(`nav a[onclick="showPage('${pageId}')"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            // تحميل المحتوى المناسب
+            if (pageId === 'products' || pageId === 'home') {
+                filterProducts(currentCategory);
+            } else if (pageId === 'offers') {
+                loadOffers();
+            } else if (pageId === 'cart') {
+                loadCart();
+            }
+        }
+
+        // تصفية المنتجات حسب الفئة
+        function filterProducts(category) {
+            currentCategory = category;
+            
+            // تحديث أزرار الفئات
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            let filteredProducts = products.all;
+            
+            if (category !== 'all' && category !== 'offers') {
+                filteredProducts = products.all.filter(product => product.category === category);
+            } else if (category === 'offers') {
+                filteredProducts = products.all.filter(product => products.offers.includes(product.id));
+                showPage('offers');
+            }
+            
+            // عرض المنتجات في الشبكات المختلفة
+            displayProducts(filteredProducts, 'productsGrid');
+            displayProducts(filteredProducts, 'productsPageGrid');
+        }
+
+        // تحميل العروض
+        function loadOffers() {
+            const offerProducts = products.all.filter(product => products.offers.includes(product.id));
+            displayProducts(offerProducts, 'offersGrid');
+        }
+
+        // عرض المنتجات
+        function displayProducts(productsArray, gridId) {
+            const grid = document.getElementById(gridId);
+            grid.innerHTML = '';
+
+            if (productsArray.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; grid-column: 1/-1;">لا توجد منتجات في هذه الفئة</p>';
+                return;
+            }
+
+            productsArray.forEach(product => {
+                const discount = product.discount ? `
+                    <div class="product-discount">
+                        خصم ${product.discount}%
+                    </div>
+                ` : '';
+
+                const productElement = `
+                    <div class="product-card">
+                        <div class="product-img">
+                            ${discount}
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="product-info">
+                            <h3>${product.name}</h3>
+                            <p class="product-price">$${product.price}</p>
+                            <div class="product-actions">
+                                <button class="add-to-cart" onclick="addToCart(${product.id})">أضف للسلة</button>
+                                <button class="view-details" onclick="viewProductDetails(${product.id})">التفاصيل</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += productElement;
+            });
+        }
+
+        // إضافة إلى السلة
+        function addToCart(productId) {
+            const product = products.all.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartCount();
+            showNotification(`تم إضافة ${product.name} إلى السلة 🛒`);
+        }
+
+        // تحديث عداد السلة
+        function updateCartCount() {
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = totalCount;
+        }
+
+        // تحميل السلة
+        function loadCart() {
+            const cartItems = document.getElementById('cartItems');
+            const emptyCart = document.getElementById('emptyCart');
+            const cartTotalCount = document.getElementById('cartTotalCount');
+            const cartTotalPrice = document.getElementById('cartTotalPrice');
+            
+            if (cart.length === 0) {
+                emptyCart.style.display = 'block';
+                cartItems.innerHTML = '<p id="emptyCart">سلة التسوق فارغة</p>';
+                cartTotalCount.textContent = '0';
+                cartTotalPrice.textContent = '$0.00';
+                return;
+            }
+            
+            emptyCart.style.display = 'none';
+            cartItems.innerHTML = '';
+            
+            let totalCount = 0;
+            let totalPrice = 0;
+            
+            cart.forEach(item => {
+                totalCount += item.quantity;
+                totalPrice += item.price * item.quantity;
+                
+                const cartItem = `
+                    <div class="cart-item">
+                        <div class="cart-item-img">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-details">
+                            <h4>${item.name}</h4>
+                            <p class="cart-item-price">$${item.price} × ${item.quantity}</p>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" style="background: var(--accent); color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">إزالة</button>
+                    </div>
+                `;
+                cartItems.innerHTML += cartItem;
+            });
+            
+            cartTotalCount.textContent = totalCount;
+            cartTotalPrice.textContent = `$${totalPrice.toFixed(2)}`;
+        }
+
+        // إزالة من السلة
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            loadCart();
+            updateCartCount();
+            showNotification('تم إزالة المنتج من السلة');
+        }
+
+        // عرض تفاصيل المنتج
+        function viewProductDetails(productId) {
+            const product = products.all.find(p => p.id === productId);
+            showNotification(`تفاصيل المنتج: ${product.name} - $${product.price}`);
+        }
+
+        // البحث عن المنتجات
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (searchTerm.trim() === '') {
+                filterProducts('all');
+                return;
+            }
+            
+            const filteredProducts = products.all.filter(product => 
+                product.name.toLowerCase().includes(searchTerm)
+            );
+            
+            showPage('products');
+            displayProducts(filteredProducts, 'productsPageGrid');
+            
+            // تحديث أزرار الفئات
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+        }
+
+        // إشعارات
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // إتمام الشراء
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification('السلة فارغة! أضف منتجات أولاً');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            showNotification(`🎉 تم إتمام الطلب بنجاح! المجموع: $${total.toFixed(2)}`);
+            cart = [];
+            loadCart();
+            updateCartCount();
+            showPage('home');
+        }
+
+        // التهيئة الأولية
+        document.addEventListener('DOMContentLoaded', function() {
+            filterProducts('all');
+            loadOffers();
+        });
+    </script>
+</body>
+</html>
